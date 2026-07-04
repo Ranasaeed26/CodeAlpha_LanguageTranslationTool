@@ -8,14 +8,17 @@ def home():
     translated_text = ""
 
     if request.method == "POST":
-        text = request.form["text"]
+        text = request.form["text"].strip()
         source = request.form["source"]
         target = request.form["target"]
 
-        translated_text = GoogleTranslator(
-            source=source,
-            target=target
-        ).translate(text)
+        if text:
+            translated_text = GoogleTranslator(
+                source=source,
+                target=target
+            ).translate(text)
+        else:
+            translated_text = "⚠️ Please enter some text to translate."
 
     return render_template(
         "index.html",
